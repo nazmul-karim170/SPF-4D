@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+    <style>
+      .b{fill:#fff;stroke:#444;stroke-width:1.5}
+      .n{fill:#fdf1e3;stroke:#d08400;stroke-width:1.6}
+      .m{fill:#e8f0fb;stroke:#2c5aa0;stroke-width:1.5}
+      .r{fill:#eaf6ea;stroke:#2e7d32;stroke-width:1.6}
+      .t{fill:#222}.s{fill:#555;font-size:12px}.h{font-weight:bold;font-size:15px;fill:#222}
+      .l{stroke:#444;stroke-width:1.5;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1000" height="430" fill="#fff"/>
+  <text x="20" y="28" class="h">Initialization (l = 0)</text>
+  <rect x="20" y="45" width="150" height="60" rx="8" class="m"/><text x="95" y="70" text-anchor="middle" class="t">Original 4D model</text><text x="95" y="90" text-anchor="middle" class="s">4D Gaussian Splatting</text>
+  <path d="M170,75 L210,75" class="l"/>
+  <rect x="210" y="45" width="150" height="60" rx="8" class="b"/><text x="285" y="70" text-anchor="middle" class="t">Render K views</text><text x="285" y="90" text-anchor="middle" class="s">F frames each, VAE enc.</text>
+  <path d="M360,75 L400,75" class="l"/>
+  <rect x="400" y="35" width="250" height="80" rx="8" class="n"/>
+  <text x="525" y="58" text-anchor="middle" class="t">Progressive noise sampling</text>
+  <text x="525" y="78" text-anchor="middle" class="s">ANM: e_i = g e_(i-1) + sqrt(1-g^2) n_i (time windows)</text>
+  <text x="525" y="98" text-anchor="middle" class="s">CNM: shared N(0, lI) + sqrt(1-l) e_k (views)</text>
+  <path d="M650,75 L690,75" class="l"/>
+  <rect x="690" y="35" width="150" height="80" rx="8" class="m"/><text x="765" y="60" text-anchor="middle" class="t">T2V editor</text><text x="765" y="80" text-anchor="middle" class="s">SD 2.1 inflated (TAV)</text><text x="765" y="98" text-anchor="middle" class="s">+ view-aware pos. enc.</text>
+  <path d="M840,75 L880,75" class="l"/>
+  <rect x="880" y="45" width="100" height="60" rx="8" class="b"/><text x="930" y="70" text-anchor="middle" class="t">Edited</text><text x="930" y="90" text-anchor="middle" class="t">views</text>
+  <path d="M930,105 L930,170" class="l"/>
+  <text x="20" y="168" class="h">View-consistent refinement (l = 1 ... L)</text>
+  <rect x="790" y="175" width="190" height="60" rx="8" class="m"/><text x="885" y="200" text-anchor="middle" class="t">Train edited 4D model</text><text x="885" y="220" text-anchor="middle" class="s">4DGS on edited views</text>
+  <path d="M790,205 L700,205" class="l"/>
+  <rect x="540" y="175" width="160" height="60" rx="8" class="b"/><text x="620" y="200" text-anchor="middle" class="t">Render + encode</text><text x="620" y="220" text-anchor="middle" class="s">latents z_l (consistent)</text>
+  <path d="M540,205 L450,205" class="l"/>
+  <rect x="290" y="175" width="160" height="60" rx="8" class="m"/><text x="370" y="200" text-anchor="middle" class="t">Noise + T2V denoise</text><text x="370" y="220" text-anchor="middle" class="s">-> z~_(l+1)</text>
+  <path d="M290,205 L200,205" class="l"/>
+  <rect x="20" y="170" width="180" height="70" rx="8" class="r"/><text x="110" y="195" text-anchor="middle" class="t">Rectify latents</text><text x="110" y="215" text-anchor="middle" class="s">z_(l+1) = w_l z~_(l+1)</text><text x="110" y="231" text-anchor="middle" class="s">+ (1 - w_l) z_l</text>
+  <path d="M110,240 L110,290 L885,290 L885,235" class="l"/>
+  <text x="497" y="283" text-anchor="middle" class="s">decode, update edited views, repeat; w_l decays from 0.9 to 0.6</text>
+  <rect x="20" y="320" width="960" height="90" rx="8" fill="#fafafa" stroke="#bbb"/>
+  <text x="35" y="345" class="t">Paper hyper-parameters (Sec. 4.3): g = 0.65 (ANM), l = 0.7 (CNM), w_1 = 0.9 -> w_L = 0.6; T2V tuned ~3000 iterations per scene.</text>
+  <text x="35" y="368" class="t">4DGS: 10k coarse + 2k fine iterations for initialization, +10k iterations for editing; ~4 h total on one RTX A6000.</text>
+  <text x="35" y="391" class="s">This repository currently contains the 4D Gaussian Splatting backbone (blue boxes); see README "Code status".</text>
+</svg>
