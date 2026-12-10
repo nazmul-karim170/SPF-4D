@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "PSF-4D: A Progressive Sampling Framework for View-Consistent 4D Editing"
+type: software
+authors:
+  - family-names: Iqbal
+    given-names: Hasan
+  - family-names: Karim
+    given-names: Nazmul
+  - family-names: Khalid
+    given-names: Umar
+  - family-names: Farooq
+    given-names: Azib
+  - family-names: Zhong
+    given-names: Zichun
+  - family-names: Chen
+    given-names: Chen
+  - family-names: Hua
+    given-names: Jing
+repository-code: "https://github.com/nazmul-karim170/SPF-4D"
+license: Apache-2.0
+keywords: [4D editing, dynamic scenes, diffusion models, gaussian splatting, video editing]
+preferred-citation:
+  type: article
+  title: "PSF-4D: A Progressive Sampling Framework for View-Consistent 4D Editing"
+  authors:
+    - family-names: Iqbal
+      given-names: Hasan
+    - family-names: Karim
+      given-names: Nazmul
+    - family-names: Khalid
+      given-names: Umar
+    - family-names: Farooq
+      given-names: Azib
+    - family-names: Zhong
+      given-names: Zichun
+    - family-names: Chen
+      given-names: Chen
+    - family-names: Hua
+      given-names: Jing
+  journal: "Computers & Graphics"
+  year: 2026
+  doi: "10.1016/j.cag.2026.104645"
